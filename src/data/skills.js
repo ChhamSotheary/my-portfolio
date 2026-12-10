@@ -1,9 +1,80 @@
-export const skills = [
-  { name: 'HTML5', description: 'Building page structure', icon: 'bi-filetype-html', color: '#ff6845' },
-  { name: 'CSS3', description: 'Styling responsive layouts', icon: 'bi-filetype-css', color: '#2589ff' },
-  { name: 'React', description: 'Creating interactive UI', icon: 'bi-diagram-3', color: '#45dff2' },
-  { name: 'JavaScript', description: 'Learning interactivity', icon: 'bi-filetype-js', color: '#f6d84a' },
-  { name: 'Bootstrap', description: 'Practicing responsive design', icon: 'bi-bootstrap', color: '#a66bff' },
-  { name: 'Figma', description: 'Exploring interface design', icon: 'bi-vector-pen', color: '#ff7262' },
-  { name: 'Git & GitHub', description: 'Practicing version control', icon: 'bi-git', color: '#f05032' },
+export const frontendSkills = [
+  {
+    name: 'HTML5',
+    icon: 'bi-filetype-html',
+    color: '#ff6845',
+    category: 'Frontend',
+    description: 'Building semantic web page structures.',
+  },
+  {
+    name: 'CSS3',
+    icon: 'bi-filetype-css',
+    color: '#2589ff',
+    category: 'Frontend',
+    description: 'Styling modern and responsive layouts.',
+  },
+  {
+    name: 'JavaScript',
+    icon: 'bi-filetype-js',
+    color: '#f6d84a',
+    category: 'Frontend',
+    description: 'Learning programming fundamentals and web interactivity.',
+  },
+  {
+    name: 'React',
+    icon: 'bi-diagram-3',
+    color: '#45dff2',
+    category: 'Frontend',
+    description: 'Building component-based user interfaces.',
+  },
+  {
+    name: 'Bootstrap',
+    icon: 'bi-bootstrap',
+    color: '#a66bff',
+    category: 'Frontend',
+    description: 'Practicing responsive layouts and UI components.',
+  },
+  {
+    name: 'Figma',
+    icon: 'bi-vector-pen',
+    color: '#ff7262',
+    category: 'Frontend',
+    description: 'Exploring UI design and interface prototyping.',
+  },
+  {
+    name: 'Git & GitHub',
+    icon: 'bi-git',
+    color: '#f05032',
+    category: 'Frontend',
+    description: 'Practicing version control and project management.',
+  },
 ]
+
+export const backendSkills = [
+  {
+    name: 'PHP',
+    icon: 'bi-code-slash',
+    color: '#a855f7',
+    category: 'Backend',
+    description: 'Learning PHP fundamentals and advanced concepts.',
+    status: 'Learning',
+  },
+  {
+    name: 'MySQL',
+    icon: 'bi-database',
+    color: '#3b82f6',
+    category: 'Backend',
+    description: 'Learning database management, SQL queries, and database design.',
+    status: 'Learning',
+  },
+  {
+    name: 'Laravel',
+    icon: 'bi-code-square',
+    color: '#ef4444',
+    category: 'Backend',
+    description: 'Exploring Laravel fundamentals and PHP framework concepts.',
+    status: 'Learning',
+  },
+]
+
+export const skills = [...frontendSkills, ...backendSkills]
