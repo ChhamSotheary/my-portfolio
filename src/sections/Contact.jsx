@@ -4,6 +4,8 @@ import Button from '../components/Button'
 function Contact() {
   const [status, setStatus] = useState('')
   const [sent, setSent] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [copied, setCopied] = useState(null)
 
   const handleSubmit = (event) => {
     event.preventDefault()
@@ -14,9 +16,19 @@ function Contact() {
     const subject = encodeURIComponent(`Portfolio enquiry from ${name}`)
     const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)
     setStatus('Opening your email app...')
+    setSubmitting(true)
     setSent(true)
     window.location.href = `mailto:chhamsotheary99@gmail.com?subject=${subject}&body=${body}`
-    setTimeout(() => setSent(false), 5000)
+    setTimeout(() => {
+      setSubmitting(false)
+      setSent(false)
+    }, 5000)
+  }
+
+  const handleCopy = (text, index) => {
+    navigator.clipboard.writeText(text)
+    setCopied(index)
+    setTimeout(() => setCopied(null), 2000)
   }
 
   const info = [
@@ -34,10 +46,28 @@ function Contact() {
           <h2>Let's build something together.</h2>
           <p>Have a question or opportunity? I would be happy to connect.</p>
           <div className="contact-info">
-            {info.map((item) => (
-              <a key={item.label} className="contact-item" href={item.href} target={item.href.startsWith('mailto') ? undefined : '_blank'} rel={item.href.startsWith('mailto') ? undefined : 'noreferrer'} aria-label={item.label}>
+            {info.map((item, index) => (
+              <a
+                key={item.label}
+                className={`contact-item${copied === index ? ' is-copied' : ''}`}
+                href={item.href}
+                target={item.href.startsWith('mailto') ? undefined : '_blank'}
+                rel={item.href.startsWith('mailto') ? undefined : 'noreferrer'}
+                aria-label={item.label}
+              >
                 <span className="contact-icon"><i className={`bi ${item.icon}`} aria-hidden="true"></i></span>
                 <span className="contact-text"><strong>{item.label}</strong><span>{item.value}</span></span>
+                <button
+                  type="button"
+                  className="contact-copy-btn"
+                  aria-label={`Copy ${item.label}`}
+                  onClick={() => handleCopy(
+                    item.label === 'Email' ? item.value.replace('mailto:', '') : item.value,
+                    index
+                  )}
+                >
+                  {copied === index ? <i className="bi bi-check2" aria-hidden="true"></i> : <i className="bi bi-copy" aria-hidden="true"></i>}
+                </button>
               </a>
             ))}
           </div>
@@ -57,7 +87,15 @@ function Contact() {
               <textarea id="message" name="message" required rows="5" placeholder="Tell me about your idea"></textarea>
             </div>
           </div>
-          <Button type="submit" className="submit-btn">Send message</Button>
+          <div className="submit-area">
+            <Button type="submit" className="submit-btn" disabled={submitting}>
+              {submitting ? (
+                <span className="btn-loading"><i className="bi bi-arrow-repeat" aria-hidden="true"></i> Sending...</span>
+              ) : (
+                <span className="btn-label"><i className="bi bi-paper-plane" aria-hidden="true"></i> Send message</span>
+              )}
+            </Button>
+          </div>
           {sent && (
             <p className="form-status sent" role="status">Message ready to send &mdash; your email app should open shortly.</p>
           )}

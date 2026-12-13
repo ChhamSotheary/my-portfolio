@@ -5,6 +5,7 @@ export const frontendSkills = [
     color: '#ff6845',
     category: 'Frontend',
     description: 'Building semantic web page structures.',
+    progress: 85,
   },
   {
     name: 'CSS3',
@@ -12,6 +13,7 @@ export const frontendSkills = [
     color: '#2589ff',
     category: 'Frontend',
     description: 'Styling modern and responsive layouts.',
+    progress: 80,
   },
   {
     name: 'JavaScript',
@@ -19,6 +21,7 @@ export const frontendSkills = [
     color: '#f6d84a',
     category: 'Frontend',
     description: 'Learning programming fundamentals and web interactivity.',
+    progress: 75,
   },
   {
     name: 'React',
@@ -26,6 +29,7 @@ export const frontendSkills = [
     color: '#45dff2',
     category: 'Frontend',
     description: 'Building component-based user interfaces.',
+    progress: 65,
   },
   {
     name: 'Bootstrap',
@@ -33,6 +37,7 @@ export const frontendSkills = [
     color: '#a66bff',
     category: 'Frontend',
     description: 'Practicing responsive layouts and UI components.',
+    progress: 70,
   },
   {
     name: 'Figma',
@@ -40,6 +45,7 @@ export const frontendSkills = [
     color: '#ff7262',
     category: 'Frontend',
     description: 'Exploring UI design and interface prototyping.',
+    progress: 60,
   },
   {
     name: 'Git & GitHub',
@@ -47,6 +53,7 @@ export const frontendSkills = [
     color: '#f05032',
     category: 'Frontend',
     description: 'Practicing version control and project management.',
+    progress: 70,
   },
 ]
 

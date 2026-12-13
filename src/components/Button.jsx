@@ -1,4 +1,5 @@
 function Button({
+  className,
   href,
   children,
   variant = 'primary',
@@ -8,17 +9,18 @@ function Button({
   target,
   rel,
 }) {
-  const className = `custom-button ${variant === 'secondary' ? 'button-secondary' : ''}`
+  const baseClass = `custom-button ${variant === 'secondary' ? 'button-secondary' : ''}`
+  const combinedClass = className ? `${baseClass} ${className}` : baseClass
 
   if (href) {
     return (
-      <a className={className} href={href} download={download} target={target} rel={rel}>
+      <a className={combinedClass} href={href} download={download} target={target} rel={rel}>
         {children}
       </a>
     )
   }
 
-  return <button className={className} type={type} onClick={onClick}>{children}</button>
+  return <button className={combinedClass} type={type} onClick={onClick}>{children}</button>
 }
 
 export default Button

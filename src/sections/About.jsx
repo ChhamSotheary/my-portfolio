@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import Img from '../components/ui/Img'
 
 const journeyStages = [
   {
@@ -76,7 +77,7 @@ function About() {
             </div>
             <div className="profile-image-wrap">
               <div className="profile-image">
-                <img src="/images/profile.png" alt="Portrait of CHHAM SOTHEARY" loading="lazy" />
+                <Img src="/images/profile.png" alt="Portrait of CHHAM SOTHEARY" loading="lazy" />
                 <div className="image-glow" aria-hidden="true"></div>
               </div>
             </div>

@@ -1,4 +1,5 @@
 import Button from '../components/Button'
+import Img from '../components/ui/Img'
 
 function Hero() {
   return (
@@ -38,7 +39,7 @@ function Hero() {
           <i className="bi bi-stars hero-spark hero-spark-one" aria-hidden="true"></i>
           <i className="bi bi-stars hero-spark hero-spark-two" aria-hidden="true"></i>
           <div className="portrait-frame">
-            <img src="/images/profile.png" alt="Portrait of CHHAM SOTHEARY" />
+            <Img src="/images/profile.png" alt="Portrait of CHHAM SOTHEARY" />
           </div>
           <div className="portrait-label">
             <i className="bi bi-code-slash" aria-hidden="true"></i>

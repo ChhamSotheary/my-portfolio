@@ -1,8 +1,10 @@
+import Img from '../components/ui/Img'
+
 function ProjectCard({ project }) {
   return (
     <article className="project-card">
       <div className="project-image">
-        <img src={project.image} alt={`Decorative preview for ${project.title}`} />
+        <Img src={project.image} alt={`Decorative preview for ${project.title}`} />
       </div>
       <div className="project-body">
         <p className="project-number">{project.number}</p>
