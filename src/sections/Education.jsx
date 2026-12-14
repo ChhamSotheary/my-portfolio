@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import Modal from '../components/ui/Modal'
 import education from '../data/education'
 
+const BASE_URL = import.meta.env.BASE_URL
+
 const schoolPhotos = {
-  primary: '/images/ros-santipheap-primary-school.jpg',
-  'lower-secondary': '/images/svay-rieng-lower-secondary-school.jpg',
-  'upper-secondary': '/images/preah-soreamrith-high-school.jpg',
-  'bac-ii': '/images/chea-sim-santhormok-high-school.jpg',
+  primary: `${BASE_URL}images/ros-santipheap-primary-school.jpg`,
+  'lower-secondary': `${BASE_URL}images/svay-rieng-lower-secondary-school.jpg`,
+  'upper-secondary': `${BASE_URL}images/preah-soreamrith-high-school.jpg`,
+  'bac-ii': `${BASE_URL}images/chea-sim-santhormok-high-school.jpg`,
 }
 
 function getCourseIcon(course) {
@@ -824,7 +826,8 @@ function Education() {
           {education.schoolTimeline.map((item, index) => (
             <article
               key={item.id}
-              className={`edu-timeline-item ${item.status}${item.id === 'primary' || item.id === 'lower-secondary' || item.id === 'upper-secondary' || item.id === 'bac-ii' ? ' edu-timeline-item--photo' : ''}`}
+              className={`edu-timeline-item edu-reveal ${item.status}${item.id === 'primary' || item.id === 'lower-secondary' || item.id === 'upper-secondary' || item.id === 'bac-ii' ? ' edu-timeline-item--photo' : ''}`}
+              data-reveal
               onClick={() => setOpenModalId(item.id)}
               role="button"
               tabIndex={0}

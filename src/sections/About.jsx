@@ -9,22 +9,25 @@ const journeyStages = [
     desc: 'Currently focusing on HTML, CSS, JavaScript, React, Bootstrap, and responsive web design. Developing practical skills by building projects and improving my understanding of modern frontend development.',
     techs: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Bootstrap'],
     current: true,
+    icon: 'bi-code-slash',
   },
   {
     number: '02',
     status: 'Currently Exploring',
-    title: 'Backend Development',
+    title: 'Currently Exploring Backend Development',
     desc: 'Gradually expanding my knowledge beyond frontend development by learning PHP, MySQL, and Laravel. Building an understanding of server-side programming and database management.',
     techs: ['PHP', 'MySQL', 'Laravel'],
     current: false,
+    icon: 'bi-database',
   },
   {
     number: '03',
-    status: 'Long-Term Goal',
-    title: 'Full Stack Developer',
+    status: 'Full Stack Developer',
+    title: 'Long-Term Goal',
     desc: 'My long-term ambition is to become a Full Stack Developer who can build complete web applications, from user interfaces to backend systems and database integration.',
     techs: ['Full Stack', 'DevOps', 'Cloud'],
     current: false,
+    icon: 'bi-rocket-takeoff',
   },
 ]
 
@@ -32,20 +35,23 @@ const drivingCards = [
   {
     number: '01',
     title: 'Learning Step by Step',
-    desc: 'I believe in building a strong foundation before moving to more advanced concepts. I focus on understanding technologies and improving through consistent practice.',
-    icon: 'bi-layers',
+    desc: 'I believe in consistent progress, starting from the basics and gaining a deeper understanding.',
+    image: 'https://images.unsplash.com/photo-1769794371055-54436b54577e?auto=format&fit=crop&w=1200&q=85',
+    alt: 'A stack of programming and technology books',
   },
   {
     number: '02',
     title: 'Learning by Building',
-    desc: 'I enjoy applying what I learn through practical exercises and personal projects. Building things helps me understand how web technologies work together.',
-    icon: 'bi-hammer',
+    desc: 'I learn better when I build real projects and solve real problems.',
+    image: 'https://images.unsplash.com/photo-1778146476147-5f8d4bd03c79?auto=format&fit=crop&w=1200&q=85',
+    alt: 'A laptop displaying programming code',
   },
   {
     number: '03',
     title: 'Growing Every Day',
-    desc: "I'm always interested in learning new technologies, improving my problem-solving skills, and becoming a better developer through continuous improvement.",
-    icon: 'bi-graph-up',
+    desc: 'I always aim to improve my skills and become a better developer.',
+    image: 'https://images.unsplash.com/photo-1647400994173-25140723080e?auto=format&fit=crop&w=1200&q=85',
+    alt: 'A small green plant growing',
   },
 ]
 
@@ -68,50 +74,68 @@ function About() {
     <section className={`section about-section${isVisible ? ' is-visible' : ''}`} id="about">
       {/* Section A – Personal Introduction */}
       <div className="container about-layout">
+        <p className="about-top-label"><span>About</span><span className="about-top-line" aria-hidden="true"></span></p>
         <div className="about-grid">
-          {/* Left: Profile Card */}
-          <article className="profile-card">
-            <div className="profile-badge">
-              <span className="status-dot" aria-hidden="true"></span>
-              <span>Open to Frontend Developer Internship</span>
-            </div>
-            <div className="profile-image-wrap">
-              <div className="profile-image">
-                <Img src="/images/profile.png" alt="Portrait of CHHAM SOTHEARY" loading="lazy" />
-                <div className="image-glow" aria-hidden="true"></div>
+          {/* Right: Portrait Showcase */}
+          <div className="about-portrait-col">
+            <div className="about-portrait-frame">
+              <span className="portrait-orbit orbit-one" aria-hidden="true"></span>
+              <span className="portrait-orbit orbit-two" aria-hidden="true"></span>
+              <div className="about-portrait-img">
+                <Img src={`${import.meta.env.BASE_URL}images/profile.png`} alt="Portrait of CHHAM SOTHEARY" loading="lazy" />
+              </div>
+              <span className="portrait-code-chip" aria-hidden="true"><i className="bi bi-code-slash"></i></span>
+              <div className="portrait-status-card">
+                <span className="status-dot" aria-hidden="true"></span>
+                <span>Open to Frontend Developer Internship</span>
               </div>
             </div>
-            <div className="profile-info">
-              <h2 className="profile-name">CHHAM SOTHEARY</h2>
-              <p className="profile-role">Junior Frontend Developer</p>
-              <ul className="profile-meta">
-                <li className="meta-item">
-                  <i className="bi bi-geo-alt" aria-hidden="true"></i>
-                  <span className="meta-label">Location</span>
-                  <span className="meta-value">Phnom Penh, Cambodia</span>
-                </li>
-                <li className="meta-item">
-                  <i className="bi bi-mortarboard" aria-hidden="true"></i>
-                  <span className="meta-label">Education</span>
-                  <span className="meta-value">Bachelor's in Computer Science</span>
-                </li>
-                <li className="meta-item">
-                  <i className="bi bi-calendar-range" aria-hidden="true"></i>
-                  <span className="meta-label">Study Period</span>
-                  <span className="meta-value">2024–2027</span>
-                </li>
-              </ul>
+            <div className="about-portrait-info">
+              <div className="about-code-window" aria-hidden="true">
+                <div className="about-code-header">
+                  <span></span><span></span><span></span>
+                  <em>developer.js</em>
+                </div>
+                <div className="about-code-lines">
+                  <p><b className="cl-k">const</b> developer = {'{'}</p>
+                  <p>&nbsp;&nbsp;role: <b className="cl-s">'Frontend Developer'</b>,</p>
+                  <p>&nbsp;&nbsp;stack: [<b className="cl-s">'React'</b>, <b className="cl-s">'JavaScript'</b>],</p>
+                  <p>&nbsp;&nbsp;learning: <b className="cl-k">true</b></p>
+                  <p>{'}'};</p>
+                </div>
+              </div>
+              <div className="profile-info">
+                <p className="profile-role">Junior Frontend Developer</p>
+                <ul className="profile-meta">
+                  <li className="meta-item">
+                    <i className="bi bi-geo-alt" aria-hidden="true"></i>
+                    <span className="meta-label">Location</span>
+                    <span className="meta-value">Phnom Penh, Cambodia</span>
+                  </li>
+                  <li className="meta-item">
+                    <i className="bi bi-mortarboard" aria-hidden="true"></i>
+                    <span className="meta-label">Education</span>
+                    <span className="meta-value">Bachelor's Degree in Computer Science</span>
+                  </li>
+                  <li className="meta-item">
+                    <i className="bi bi-calendar-range" aria-hidden="true"></i>
+                    <span className="meta-label">Study Period</span>
+                    <span className="meta-value">2024–2027</span>
+                  </li>
+                </ul>
+              </div>
             </div>
-          </article>
+          </div>
 
-          {/* Right: Introduction */}
+          {/* Left: Hero Introduction */}
           <div className="about-copy">
             <div className="about-header">
-              <p className="about-label">01 / About Me</p>
-              <h2>Building my future, one line of code at a time.</h2>
+              <p className="about-greeting">Hi, I'm <span className="about-wave" aria-hidden="true">👋</span></p>
+              <h2 className="about-name">CHHAM SOTHEARY</h2>
+              <p className="about-headline">I believe thoughtful technology and continuous learning create <span className="text-blue-accent">better experiences.</span></p>
             </div>
             <p className="about-desc">
-              Hi, I'm Chham Sotheary, a Computer Science student and aspiring Frontend Developer based in Phnom Penh, Cambodia.
+              I'm a Computer Science student at Norton University and an aspiring Frontend Developer based in Phnom Penh, Cambodia. I enjoy turning ideas into practical web experiences while continuously improving my programming and problem-solving skills.
             </p>
             <p className="about-desc">
               I'm passionate about building clean, responsive, and user-friendly web experiences. I enjoy turning ideas into interfaces and continuously improving my development skills through hands-on projects and self-learning.
@@ -120,14 +144,47 @@ function About() {
               Currently, my main focus is frontend development. I'm working toward becoming a professional Frontend Developer, gaining practical experience, and building a strong foundation for my future career in web development.
             </p>
 
+            <a href="#journey" className="about-learn-more">Learn more <i className="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <div className="about-hero-socials" aria-label="Social media links">
+              <a href="https://github.com/ChhamSotheary" target="_blank" rel="noreferrer" aria-label="GitHub"><i className="bi bi-github" aria-hidden="true"></i></a>
+              <a href="https://www.linkedin.com/in/chham-sotheary-187341405/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i className="bi bi-linkedin" aria-hidden="true"></i></a>
+              <a href="https://t.me/sothearychham20" target="_blank" rel="noreferrer" aria-label="Telegram"><i className="bi bi-telegram" aria-hidden="true"></i></a>
+              <a href="mailto:chhamsotheary99@gmail.com" aria-label="Email"><i className="bi bi-envelope" aria-hidden="true"></i></a>
+            </div>
+
             <div className="focus-grid">
               <article className="focus-card">
+                <span className="focus-icon" aria-hidden="true"><i className="bi bi-crosshair"></i></span>
                 <span className="focus-number">Current Focus</span>
                 <h3 className="focus-title">Junior Frontend Development</h3>
               </article>
               <article className="focus-card future">
+                <span className="focus-icon" aria-hidden="true"><i className="bi bi-rocket-takeoff"></i></span>
                 <span className="focus-number">Future Ambition</span>
                 <h3 className="focus-title">Full Stack Development</h3>
+              </article>
+            </div>
+
+            <div className="about-skill-cards">
+              <article className="about-skill-card">
+                <span className="about-skill-icon" aria-hidden="true"><i className="bi bi-code-slash"></i></span>
+                <h3>Frontend Development</h3>
+                <p>HTML, CSS, JavaScript</p>
+              </article>
+              <article className="about-skill-card">
+                <span className="about-skill-icon" aria-hidden="true"><i className="bi bi-diagram-3"></i></span>
+                <h3>React Development</h3>
+                <p>React, Bootstrap</p>
+              </article>
+              <article className="about-skill-card">
+                <span className="about-skill-icon" aria-hidden="true"><i className="bi bi-phone"></i></span>
+                <h3>Responsive Design</h3>
+                <p>Mobile-First Approach</p>
+              </article>
+              <article className="about-skill-card">
+                <span className="about-skill-icon" aria-hidden="true"><i className="bi bi-lightbulb"></i></span>
+                <h3>Problem Solving</h3>
+                <p>Logic Through Practice</p>
               </article>
             </div>
           </div>
@@ -135,15 +192,16 @@ function About() {
       </div>
 
       {/* Section B – My Development Journey */}
-      <div className="container journey-section">
+      <div className="container journey-section" id="journey">
         <div className="journey-header">
-          <p className="journey-label">02 / Development Journey</p>
-          <h2>Growing Step by Step</h2>
+          <p className="journey-label">My Learning Journey</p>
+          <h2>Growing <span className="text-gradient-accent">Step</span> by Step</h2>
           <p className="journey-desc">
-            I'm focused on frontend today and building toward full stack tomorrow.
+            From a beginner to a full-stack developer, here's my journey.
           </p>
         </div>
 
+        <div className="journey-body">
         <div className="journey-timeline">
           {journeyStages.map((stage) => (
             <article
@@ -154,6 +212,7 @@ function About() {
                 <span className="stage-number">{stage.number}</span>
               </div>
               <div className="stage-content">
+                <span className="stage-icon" aria-hidden="true"><i className={`bi ${stage.icon}`}></i></span>
                 <div className="stage-header">
                   <span className="stage-status">{stage.status}</span>
                   <h3 className="stage-title">{stage.title}</h3>
@@ -170,20 +229,46 @@ function About() {
             </article>
           ))}
         </div>
+
+        <aside className="journey-visual" aria-hidden="true">
+          <div className="journey-laptop">
+            <div className="journey-screen">
+              <div className="about-code-header">
+                <span></span><span></span><span></span>
+                <em>portfolio.jsx</em>
+              </div>
+              <div className="about-code-lines">
+                <p><b className="cl-k">import</b> React <b className="cl-k">from</b> <b className="cl-s">'react'</b></p>
+                <p>&nbsp;</p>
+                <p><b className="cl-k">const</b> skills = [<b className="cl-s">'HTML'</b>, <b className="cl-s">'CSS'</b>,</p>
+                <p>&nbsp;&nbsp;<b className="cl-s">'JavaScript'</b>, <b className="cl-s">'React'</b>];</p>
+                <p>&nbsp;</p>
+                <p><b className="cl-k">export default</b> Developer;</p>
+              </div>
+            </div>
+            <div className="journey-base"></div>
+          </div>
+          <span className="journey-float-icon ji-react"><i className="bi bi-diagram-3"></i></span>
+          <span className="journey-float-icon ji-js"><i className="bi bi-filetype-js"></i></span>
+          <span className="journey-float-icon ji-html"><i className="bi bi-filetype-html"></i></span>
+          <span className="journey-float-icon ji-css"><i className="bi bi-filetype-css"></i></span>
+          <span className="journey-platform"></span>
+        </aside>
+        </div>
       </div>
 
       {/* Section C – What Drives Me */}
       <div className="container drives-section">
         <div className="drives-header">
-          <p className="drives-label">03 / What Drives Me</p>
-          <h2>My Development Mindset</h2>
+          <p className="drives-label">My Mindset</p>
+          <h2>My Development <span className="text-gradient-cyan">Mindset</span></h2>
         </div>
         <div className="drives-grid">
           {drivingCards.map((card) => (
             <article key={card.number} className="drive-card">
-              <div className="drive-icon">
-                <span className="drive-number">{card.number}</span>
-                <i className={`bi ${card.icon}`} aria-hidden="true"></i>
+              <div className="drive-media">
+                <img src={card.image} alt={card.alt} loading="lazy" />
+                <span className="drive-number" aria-hidden="true">{card.number}</span>
               </div>
               <h3 className="drive-title">{card.title}</h3>
               <p className="drive-desc">{card.desc}</p>
@@ -195,31 +280,37 @@ function About() {
       {/* Section D – Education & Academic Background */}
       <div className="container education-summary-section">
         <article className="edu-summary-card">
-          <div className="edu-summary-header">
-            <span className="edu-label">Education</span>
-            <h2 className="edu-title">Bachelor's Degree in Computer Science</h2>
+          <div className="edu-col-main">
+            <span className="edu-label">My Education</span>
+            <h2 className="edu-title">Bachelor's Degree in <span className="text-blue-accent">Computer Science</span></h2>
+            <p className="edu-university">Norton University</p>
           </div>
-          <div className="edu-details">
-            <div className="edu-detail-item">
-              <i className="bi bi-building" aria-hidden="true"></i>
-              <span>Norton University</span>
+          <div className="edu-col-info">
+            <div className="edu-details">
+              <div className="edu-detail-item">
+                <i className="bi bi-geo-alt" aria-hidden="true"></i>
+                <span>Phnom Penh, Cambodia</span>
+              </div>
+              <div className="edu-detail-item">
+                <i className="bi bi-calendar-range" aria-hidden="true"></i>
+                <span>2024–2027</span>
+              </div>
+              <div className="edu-detail-item current">
+                <i className="bi bi-book-half" aria-hidden="true"></i>
+                <span>Year 3 – Semester 1</span>
+              </div>
             </div>
-            <div className="edu-detail-item">
-              <i className="bi bi-calendar-range" aria-hidden="true"></i>
-              <span>2024–2027</span>
-            </div>
-            <div className="edu-detail-item current">
-              <i className="bi bi-book-half" aria-hidden="true"></i>
-              <span>Year 3 – Semester 1</span>
-            </div>
+            <p className="edu-desc">
+              I am currently studying Computer Science at Norton University, where I am gaining strong knowledge in programming, software development, and modern technologies.
+            </p>
+            <a href="#education" className="edu-link">
+              Explore My Education <i className="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
           </div>
-          <p className="edu-desc">
-            Studying Computer Science while developing knowledge of programming, databases,
-            web development, networking, artificial intelligence, and computer systems.
-          </p>
-          <a href="#education" className="edu-link">
-            Explore My Education <i className="bi bi-arrow-right" aria-hidden="true"></i>
-          </a>
+          <div className="edu-summary-media">
+            <img src="https://cdn.norton-u.com/nu/public_file/images/about/new%20campus.jpg" alt="Norton University campus building" loading="lazy" />
+            <span className="edu-summary-status">Currently Studying</span>
+          </div>
         </article>
       </div>
 
@@ -227,7 +318,7 @@ function About() {
       <div className="container career-section">
         <div className="career-header">
           <p className="career-label">My Career Direction</p>
-          <h2>Focused on Frontend Today. Building Toward Full Stack Tomorrow.</h2>
+          <h2>Focused on Frontend Today. Building Toward <span className="text-gradient-accent">Full Stack Tomorrow.</span></h2>
           <p className="career-desc">
             My journey in web development is a continuous learning process. Right now, I'm concentrating on becoming
             a capable Frontend Developer, strengthening my technical foundation, and gaining practical experience.
@@ -238,6 +329,7 @@ function About() {
         <div className="career-cards">
           <article className="career-card now">
             <div className="career-card-header">
+              <span className="career-card-icon" aria-hidden="true"><i className="bi bi-code-slash"></i></span>
               <span className="career-stage-tag">NOW</span>
               <h3 className="career-card-title">Junior Frontend Developer</h3>
             </div>
@@ -254,6 +346,7 @@ function About() {
           </article>
           <article className="career-card future">
             <div className="career-card-header">
+              <span className="career-card-icon" aria-hidden="true"><i className="bi bi-rocket-takeoff"></i></span>
               <span className="career-stage-tag">FUTURE</span>
               <h3 className="career-card-title">Full Stack Developer</h3>
             </div>
@@ -277,14 +370,22 @@ function About() {
             </p>
             <div className="cta-buttons">
               <a href="#contact" className="cta-btn primary">
-                Contact Me
+                Contact Me <i className="bi bi-arrow-right" aria-hidden="true"></i>
               </a>
               <a href="#projects" className="cta-btn outline">
-                View My Projects
+                View My Projects <i className="bi bi-arrow-right" aria-hidden="true"></i>
               </a>
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Section F – Footer Quote */}
+      <div className="container about-quote-section">
+        <blockquote className="about-quote">
+          <p><i className="bi bi-quote quote-mark" aria-hidden="true"></i> Be the developer who never stops learning. <i className="bi bi-quote quote-mark flip" aria-hidden="true"></i></p>
+          <span className="quote-line" aria-hidden="true"></span>
+        </blockquote>
       </div>
     </section>
   )

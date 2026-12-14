@@ -7,7 +7,7 @@ function Projects() {
       <div className="container">
         <div className="section-heading">
           <p className="eyebrow">Featured projects</p>
-          <h2>Things I’ve been building</h2>
+          <h2>Things I’ve been <span className="text-gradient-accent">building</span></h2>
         </div>
         <div className="row g-4 projects-grid">
           {projects.map((project) => (
