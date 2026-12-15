@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Modal from '../components/ui/Modal'
 import education from '../data/education'
+import '../styles/education.css'
 
 const BASE_URL = import.meta.env.BASE_URL
 
@@ -720,113 +721,94 @@ function Education() {
     localStorage.setItem('edu-networking-notes', val)
   }
 
-  const school = education.schoolTimeline.find((s) => s.id === openModalId)
-
-  const knowledgeAreas = [
-    { title: 'Programming', icon: 'bi-code-slash', subjects: ['C++', 'Python', 'Java'] },
-    { title: 'Web Development', icon: 'bi-globe', subjects: ['HTML', 'CSS', 'JavaScript'] },
-    { title: 'Database Systems', icon: 'bi-database', subjects: ['MySQL', 'Database Management'] },
-    { title: 'Computer Systems', icon: 'bi-pc-display', subjects: ['Linux', 'Server Administration'] },
-    { title: 'Networking', icon: 'bi-diagram-3', subjects: ['Computer Networks'] },
-    { title: 'Artificial Intelligence', icon: 'bi-cpu', subjects: ['Introduction to AI'] },
-  ]
   const sectionRef = useRef(null)
+
+  const school = education.schoolTimeline.find((s) => s.id === openModalId)
 
   useEffect(() => {
     const root = sectionRef.current
     if (!root) return
-    const revealed = root.querySelectorAll('[data-reveal]')
+    const revealed = [...root.querySelectorAll('[data-reveal]')]
+    const revealEl = (el) => el.classList.add('is-visible')
+
     if (!('IntersectionObserver' in window)) {
-      revealed.forEach((el) => el.classList.add('is-visible'))
+      revealed.forEach(revealEl)
       return
     }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible')
+            revealEl(entry.target)
             observer.unobserve(entry.target)
           }
         })
       },
-      { threshold: 0.1 }
+      { threshold: 0, rootMargin: '0px 0px -6% 0px' }
     )
     revealed.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
+
+    // Fail-safe: .edu-reveal starts at opacity 0, so anything already in (or
+    // scrolled past) the viewport must be revealed even if an intersection
+    // was missed (fast/jump scroll, anchor jump, HMR remount).
+    const revealInView = () => {
+      revealed.forEach((el) => {
+        if (el.classList.contains('is-visible')) return
+        if (el.getBoundingClientRect().top < window.innerHeight) revealEl(el)
+      })
+    }
+    revealInView()
+    const fallbackTimer = setTimeout(revealInView, 1200)
+
+    let scrollTicking = false
+    const onScroll = () => {
+      if (scrollTicking) return
+      scrollTicking = true
+      requestAnimationFrame(() => {
+        revealInView()
+        scrollTicking = false
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    return () => {
+      observer.disconnect()
+      clearTimeout(fallbackTimer)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   return (
     <section className="section education-page" id="education" ref={sectionRef}>
-      {/* Hero Section */}
-      <header className="edu-hero">
-        <div className="edu-hero-bg" aria-hidden="true"></div>
-        <div className="container edu-hero-content">
-          <div className="edu-hero-grid">
-            <div className="edu-hero-copy edu-reveal" data-reveal>
-              <p className="edu-hero-label">{education.hero.label}</p>
-              <h1 className="edu-hero-heading">
-                {education.hero.heading.split('Higher Education')[0]}
-                <span className="edu-hero-accent">Higher Education</span>
-              </h1>
-              <p className="edu-hero-desc">{education.hero.description}</p>
-              <div className="edu-hero-divider" aria-hidden="true"></div>
+      {/* Header */}
+      <header className="education-header">
+        <div className="container">
+          <div className="education-header-content edu-reveal" data-reveal>
+            <p className="education-header-label">
+              <i className="bi bi-mortarboard-fill" aria-hidden="true"></i>
+              My Journey
+            </p>
+            <h1 className="education-title">Edu<span className="education-title-accent">cation</span></h1>
+            <p className="education-subtitle">
+              My academic journey and educational background that laid the foundation for my future.
+            </p>
+            <div className="education-header-ornament" aria-hidden="true">
+              <span className="education-header-line"></span>
+              <i className="bi bi-stars"></i>
+              <span className="education-header-line"></span>
             </div>
-
-            <div className="edu-hero-visual edu-reveal" data-reveal aria-hidden="true">
-              <div className="edu-hero-art">
-                <div className="edu-hero-art-icon">
-                  <i className="bi bi-mortarboard-fill"></i>
-                </div>
-                <p className="edu-hero-art-title">Computer Science</p>
-                <p className="edu-hero-art-sub">Norton University · 2024–2027</p>
-              </div>
-              <span className="edu-hero-chip edu-hero-chip-book">
-                <i className="bi bi-book"></i> CS Foundations
-              </span>
-              <span className="edu-hero-chip edu-hero-chip-code">
-                <i className="bi bi-code-slash"></i> Frontend First
-              </span>
-              <span className="edu-hero-chip edu-hero-chip-award">
-                <i className="bi bi-award"></i> Full-Stack Path
-              </span>
-            </div>
-          </div>
-
-          <div className="edu-info-cards edu-reveal" data-reveal>
-            {education.hero.infoCards.map((card) => (
-              <article
-                key={card.label}
-                className="edu-info-card"
-              >
-                <div className="edu-info-icon" aria-hidden="true">
-                  <i className={`bi ${card.icon}`}></i>
-                </div>
-                <div className="edu-info-copy">
-                  <span className="edu-info-label">{card.label}</span>
-                  <span className="edu-info-value">{card.value}</span>
-                  {card.sub && <span className="edu-info-sub">{card.sub}</span>}
-                </div>
-              </article>
-            ))}
           </div>
         </div>
       </header>
 
-      {/* School Timeline */}
-      <div className="container edu-school-section edu-reveal" data-reveal>
-        <div className="edu-section-header">
-          <p className="edu-section-label">Academic Timeline</p>
-          <h2 className="edu-section-title">My Educational <span className="edu-journey-accent">Journey</span></h2>
-          <p className="edu-section-desc">
-            Step by step, I'm building a stronger future.
-          </p>
-        </div>
-
-        <div className="edu-timeline" aria-label="School education timeline">
+      {/* My Journey — School Education Timeline */}
+      <div className="container education-timeline-wrap edu-reveal" data-reveal>
+        <div className="education-timeline" aria-label="School education timeline">
           {education.schoolTimeline.map((item, index) => (
             <article
               key={item.id}
-              className={`edu-timeline-item edu-reveal ${item.status}${item.id === 'primary' || item.id === 'lower-secondary' || item.id === 'upper-secondary' || item.id === 'bac-ii' ? ' edu-timeline-item--photo' : ''}`}
+              className={`education-timeline-item education-stage-${index + 1} edu-reveal`}
               data-reveal
               onClick={() => setOpenModalId(item.id)}
               role="button"
@@ -838,47 +820,49 @@ function Education() {
                 }
               }}
             >
-              <div className="edu-timeline-meta" aria-hidden="true">
-                <span className="edu-timeline-stage">Stage {index + 1}</span>
-                <span className="edu-timeline-meta-period">{item.period}</span>
+              <div className="education-timeline-marker" aria-hidden="true">
+                <span>{String(index + 1).padStart(2, '0')}</span>
               </div>
-              <div className="edu-timeline-marker" aria-hidden="true">
-                <i className={`bi ${item.icon}`}></i>
-                <span className="edu-timeline-number">{index + 1}</span>
-              </div>
-              <div className="edu-timeline-card">
-              {schoolPhotos[item.id] && (
-                <span className="edu-school-photo-wrap" aria-hidden="true">
-                  <img
-                    className="edu-school-photo"
-                    src={schoolPhotos[item.id]}
-                    alt=""
-                    loading="lazy"
-                    onError={(e) => e.currentTarget.parentElement.remove()}
-                  />
-                </span>
-              )}
-              <div className="edu-timeline-content">
-                <div className="edu-timeline-header">
-                  <span className="edu-timeline-level">{item.level}</span>
-                  <span className="edu-timeline-period">{item.period}</span>
+              <div className="education-card">
+                <div className="education-card-content">
+                  <div className="education-card-badges">
+                    <span className="education-date-badge">
+                      <i className="bi bi-calendar3" aria-hidden="true"></i>
+                      {item.period}
+                    </span>
+                    <span className="education-level-badge">{item.level}</span>
+                  </div>
+                  <h3 className="education-card-school">{item.institution}</h3>
+                  <p className="education-card-program">{item.qualification}</p>
+                  <p className="education-card-location">
+                    <i className="bi bi-geo-alt" aria-hidden="true"></i>
+                    {item.location}
+                  </p>
+                  <p className="education-card-desc">{item.summary}</p>
                 </div>
-                <h3 className="edu-timeline-institution">{item.institution}</h3>
-                <p className="edu-timeline-qualification">{item.qualification}</p>
-                <p className="edu-timeline-location"><i className="bi bi-geo-alt" aria-hidden="true"></i> {item.location}</p>
-                {item.summary && <p className="edu-timeline-summary">{item.summary}</p>}
-                {item.major && (
-                  <span className="edu-timeline-major">
-                    <i className="bi bi-award" aria-hidden="true"></i> {item.major} — {item.examinationType}
+                <div className="education-card-achievement">
+                  <span className="education-achievement-icon" aria-hidden="true">
+                    <i className="bi bi-trophy-fill"></i>
                   </span>
-                )}
-                {item.equivalent && (
-                  <span className="edu-timeline-equivalent">{item.equivalent}</span>
-                )}
-                <span className="edu-view-details">
-                  View Details <i className="bi bi-arrow-right" aria-hidden="true"></i>
-                </span>
-              </div>
+                  <p className="education-achievement-text">
+                    {item.id === 'bac-ii' ? item.achievement : item.equivalent}
+                  </p>
+                  {item.id === 'bac-ii' && (
+                    <p className="education-achievement-sub">
+                      {item.major} — {item.examinationType}
+                    </p>
+                  )}
+                  <button
+                    type="button"
+                    className="education-details-button"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      setOpenModalId(item.id)
+                    }}
+                  >
+                    View Details <i className="bi bi-arrow-right" aria-hidden="true"></i>
+                  </button>
+                </div>
               </div>
             </article>
           ))}
@@ -966,7 +950,7 @@ function Education() {
               className={`edu-academic-year ${year.current ? 'is-current' : ''}`}
             >
               <div className="edu-year-marker" aria-hidden="true">
-                <span className="edu-year-number">{year.label.charAt(year.label.length - 1)}</span>
+                <span className="edu-year-number">{year.label.replace(/\D/g, '').padStart(2, '0')}</span>
               </div>
               <div className="edu-year-card">
                 <header className="edu-year-heading">
@@ -1092,32 +1076,6 @@ function Education() {
         </article>
       </div>
 
-      {/* Knowledge Areas */}
-      <div className="container edu-knowledge-section edu-reveal" data-reveal>
-        <div className="edu-section-header">
-          <p className="edu-section-label">Areas of Study</p>
-          <h2 className="edu-section-title">Knowledge Areas</h2>
-          <p className="edu-section-desc">
-            Through my studies, I have explored various fields in computer science.
-          </p>
-        </div>
-        <div className="edu-knowledge-grid">
-          {knowledgeAreas.map((area) => (
-            <article key={area.title} className="edu-knowledge-card">
-              <div className="edu-knowledge-icon" aria-hidden="true">
-                <i className={`bi ${area.icon}`}></i>
-              </div>
-              <h3 className="edu-knowledge-title">{area.title}</h3>
-              <div className="edu-knowledge-tags">
-                {area.subjects.map((subject) => (
-                  <span key={subject} className="edu-knowledge-tag">{subject}</span>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-
       {networkingActive && (
         <div className="container edu-lms-section">
           <NetworkingLMS
@@ -1139,7 +1097,13 @@ function Education() {
         </div>
       )}
 
-      {/* Modal */}
+      <div className="education-footer edu-reveal" data-reveal>
+        <span className="education-footer-line" aria-hidden="true"></span>
+        <p className="education-footer-text">Learning Never Stops</p>
+        <span className="education-footer-line" aria-hidden="true"></span>
+      </div>
+
+      {/* School Details Modal */}
       {school && (
         <Modal isOpen={!!openModalId} onClose={() => setOpenModalId(null)} title={school.institution}>
           <div className="edu-modal-body">
@@ -1237,6 +1201,7 @@ function Education() {
           </div>
         </Modal>
       )}
+
     </section>
   )
 }
