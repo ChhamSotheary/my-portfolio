@@ -6,12 +6,23 @@ import {
   decorativeIcons,
 } from '../data/skills'
 
+// Fallback icon generator using first letter of tech name
+const getFallbackIcon = (name) => {
+  const letter = name.charAt(0).toUpperCase()
+  return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%231a1f3a' rx='16' width='100' height='100'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='system-ui,sans-serif' font-size='48' font-weight='700' fill='%238b5cf6'%3E${letter}%3C/text%3E%3C/svg%3E`
+}
+
 function Skills() {
   const [isVisible, setIsVisible] = useState(false)
   const techGridRef = useRef(null)
   const toolsRef = useRef(null)
   const learningRef = useRef(null)
   const growthRef = useRef(null)
+
+  const handleImageError = (e, name) => {
+    e.target.onerror = null // prevent infinite loop
+    e.target.src = getFallbackIcon(name)
+  }
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -84,18 +95,21 @@ function Skills() {
                   alt=""
                   className="float-icon float-1"
                   aria-hidden="true"
+                  onError={(e) => { e.target.onerror = null; e.target.style.display = 'none'; }}
                 />
                 <img
                   src={decorativeIcons.rocket}
                   alt=""
                   className="float-icon float-2"
                   aria-hidden="true"
+                  onError={(e) => { e.target.onerror = null; e.target.style.display = 'none'; }}
                 />
                 <img
                   src={decorativeIcons.tools}
                   alt=""
                   className="float-icon float-3"
                   aria-hidden="true"
+                  onError={(e) => { e.target.onerror = null; e.target.style.display = 'none'; }}
                 />
               </div>
             </div>
@@ -127,6 +141,7 @@ function Skills() {
                       alt={`${skill.name} logo`}
                       className="skill-icon"
                       loading="lazy"
+                      onError={(e) => handleImageError(e, skill.name)}
                     />
                   </div>
                   <div className="skill-info">
@@ -173,6 +188,7 @@ function Skills() {
                     alt={`${tool.name} logo`}
                     className="tool-icon"
                     loading="lazy"
+                    onError={(e) => handleImageError(e, tool.name)}
                   />
                   <span className="tool-name">{tool.name}</span>
                 </article>
@@ -212,6 +228,7 @@ function Skills() {
                     alt={`${skill.name} logo`}
                     className="learning-icon"
                     loading="lazy"
+                    onError={(e) => handleImageError(e, skill.name)}
                   />
                 </div>
                 <div className="learning-card-info">
@@ -238,6 +255,7 @@ function Skills() {
                 src={decorativeIcons.growth}
                 alt=""
                 className="growth-icon"
+                onError={(e) => { e.target.onerror = null; e.target.style.display = 'none'; }}
               />
               <div className="growth-chart" />
             </div>

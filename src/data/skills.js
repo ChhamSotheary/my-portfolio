@@ -10,7 +10,7 @@ export const technicalSkills = [
   },
   {
     name: 'CSS3',
-    icon: 'https://cdn.simpleicons.org/css3/1572B6',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg',
     color: '#38BDF8',
     category: 'Frontend',
     description: 'Styling modern and responsive layouts.',
@@ -62,7 +62,7 @@ export const technicalSkills = [
 export const otherTools = [
   {
     name: 'VS Code',
-    icon: 'https://cdn.simpleicons.org/visualstudiocode/007ACC',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg',
     label: 'Code Editor',
     color: '#007ACC',
   },
