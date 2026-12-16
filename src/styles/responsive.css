@@ -38,13 +38,28 @@
   .edu-university-info { padding: 26px; }
   .edu-knowledge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .edu-university-name { font-size: 1.55rem; }
-  .skills-tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .skills-skill-tile { padding: 20px 18px; gap: 10px; }
-  .tile-icon { width: 44px; height: 44px; flex-basis: 44px; font-size: 1.4rem; }
+  .skills-tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .skills-skill-card { padding: 20px; gap: 14px; }
+  .skill-icon-wrapper { width: 48px; height: 48px; flex-basis: 48px; border-radius: 12px; }
+  .skill-icon { width: 28px; height: 28px; }
+  .skill-percent { font-size: 0.85rem; }
+  .skills-tools-layout { grid-template-columns: 1fr; gap: 24px; }
   .skills-tools-wrap { gap: 12px; }
-  .skills-tool-badge { padding: 10px 18px; gap: 8px; }
-  .lessons-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .certificates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills-tool-card { padding: 12px 16px; gap: 10px; }
+  .tool-icon { width: 24px; height: 24px; }
+  .tool-name { font-size: 0.85rem; }
+  .skills-handwritten { font-size: 1.3rem; }
+  .skills-learning-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .skills-learning-card { padding: 20px; gap: 14px; }
+  .learning-card-icon { width: 56px; height: 56px; border-radius: 14px; }
+  .learning-icon { width: 32px; height: 32px; }
+  .learning-badge { padding: 5px 12px; font-size: 0.62rem; bottom: 20px; right: 20px; }
+  .skills-growth-card { grid-template-columns: 1fr; gap: 32px; padding: 40px; text-align: center; }
+  .skills-growth-visual { order: -1; max-width: 200px; margin: 0 auto; }
+  .growth-icon { width: 64px; height: 64px; }
+  .skills-growth-handwritten { text-align: center; font-size: 1.6rem; white-space: normal; }
+  .skills-growth-heading { font-size: clamp(1.8rem, 4vw, 2.4rem); }
+  .skills-growth-desc { max-width: 100%; }
   /* Tablet widths: the full nav row (brand + links + CTA + theme toggle)
      overflows 768–991px, so collapse it behind the hamburger like mobile. */
   .navbar-custom { gap: 12px; padding: 0 16px; }
@@ -100,65 +115,93 @@
   .info-grid { grid-template-columns: 1fr; }
   .highlights-grid { grid-template-columns: 1fr; gap: 12px; }
   .about-layout .section-heading { max-width: 560px; }
-  .skills-page { padding-top: 32px; padding-bottom: 34px; }  .focus-grid { grid-template-columns: 1fr; }
-  /* Stack the skills hero below 768px; the fixed 320px visual column
-     otherwise pushes past the right edge around 600px. */
-  .skills-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 0 0 32px; }
-  .skills-hero-content { max-width: 100%; }
-  .skills-hero-visual { order: -1; height: 180px; max-width: 100%; overflow: hidden; }
-  .code-symbol { font-size: 3rem; }
-  .code-open { left: 2%; }
-  .code-close { right: 2%; }
-  .drives-grid { grid-template-columns: 1fr; }
-  .edu-summary-card { padding: 24px; }
-  .edu-about-card { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
-  .edu-about-profile { padding: 28px 20px; }
-  .edu-about-icon { width: 88px; height: 88px; }
-  .edu-about-icon-cap { font-size: 2.2rem; }
-  .edu-about-badges { gap: 8px; }
-  .edu-about-badge { padding: 6px 12px; font-size: .72rem; }
-  .edu-hero-grid { grid-template-columns: 1fr; gap: 36px; }
-  .edu-hero-copy { text-align: center; }
-  .edu-hero-desc { margin-left: auto; margin-right: auto; }
-  .edu-hero-divider { margin-left: auto; margin-right: auto; }
-  .edu-hero-visual { min-height: 0; }
-  .edu-hero-art { width: 100%; }
-  .edu-info-cards { grid-template-columns: 1fr; }
-  .edu-university-card { grid-template-columns: 1fr; }
-  .edu-university-overview { padding: 22px 20px; }
-  .edu-knowledge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .edu-knowledge-card { padding: 20px; }
-  .edu-university-media { min-height: 0; height: 240px; }
-  .edu-university-info { padding: 24px 20px; }
-  .edu-academic-year { padding-left: 70px; }
-  .edu-timeline-item--photo { grid-template-columns: 1fr; padding-left: 68px; }
-  .education-page .edu-timeline-item, .education-page .edu-timeline-item--photo {
-    grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px;
-    grid-template-areas: "marker meta" "marker card";
+  .skills-page { padding-top: 32px; padding-bottom: 34px; }
+  .skills-hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 0 0 32px;
   }
-  .education-page .edu-timeline::before { left: 27px; }
-  .education-page .edu-timeline .edu-timeline-marker { grid-area: marker; width: 48px; height: 48px; top: 6px; }
-  .edu-timeline-meta { grid-area: meta; text-align: left; padding-top: 8px; flex-direction: row; align-items: baseline; gap: 10px; }
-  .education-page .edu-timeline-card { grid-area: card; grid-template-columns: 1fr; }
-  .edu-school-photo-wrap { height: 210px; }
-  .education-page .edu-timeline::before { left: 27px; }
-  .edu-school-photo-wrap { border-radius: 24px 24px 0 0; height: 210px; }
-  .education-page .edu-timeline-item--photo { padding-left: 68px; }
-  .education-page .edu-timeline-item--photo .edu-timeline-content { padding: 20px 22px 22px; }
-  .education-page .edu-view-details { min-height: 44px; align-items: center; }
-  .edu-modal-photo { height: 200px; }
-  .edu-school-photo { height: 210px; min-height: 0; }
-  .career-cta { padding: 26px; }
-  .projects-section { padding-top: 44px; padding-bottom: 46px; }
-  .lessons-section { padding-top: 44px; padding-bottom: 46px; }
-  .certificates-section { padding-top: 44px; padding-bottom: 46px; }
-  .certificates-layout { grid-template-columns: 1fr; gap: 28px; }
-  .certificates-heading > p:not(.eyebrow) { max-width: 560px; }
-  .education-overview { grid-template-columns: 48px minmax(0, 1fr); gap: 16px; padding: 20px 24px; }
-  .education-overview-icon { width: 48px; height: 48px; font-size: 1.35rem; }
-  .education-overview-current { grid-column: 2; }
-  .academic-semesters { grid-template-columns: 1fr; }
-  .academic-course-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills-hero-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .skills-hero-content {
+    max-width: 100%;
+    text-align: center;
+  }
+  .skills-hero-badge {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .skills-hero-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .skills-hero-visual {
+    order: -1;
+    height: 280px;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .skills-laptop-illustration {
+    max-width: 320px;
+  }
+  .float-icon {
+    width: 44px;
+    height: 44px;
+  }
+  .float-1 { top: 5%; right: -10%; }
+  .float-2 { bottom: 15%; left: -12%; }
+  .float-3 { top: 45%; right: -12%; }
+  .skills-divider { margin: 0; }
+  .skills-technical,
+  .skills-other,
+  .skills-learning,
+  .skills-growth {
+    margin-top: 56px;
+  }
+  .skills-section-header { margin-bottom: 28px; }
+  .skills-tech-grid { grid-template-columns: 1fr; gap: 14px; }
+  .skills-skill-card { padding: 20px; gap: 14px; }
+  .skill-icon-wrapper { width: 48px; height: 48px; flex-basis: 48px; }
+  .skill-icon { width: 28px; height: 28px; }
+  .skill-name { font-size: 1rem; }
+  .skill-percent { font-size: 0.85rem; }
+  .progress-track { height: 6px; }
+  .skills-tools-layout { grid-template-columns: 1fr; gap: 24px; }
+  .skills-tools-wrap { gap: 12px; justify-content: center; }
+  .skills-tool-card { padding: 12px 16px; gap: 10px; }
+  .tool-icon { width: 24px; height: 24px; }
+  .tool-name { font-size: 0.85rem; }
+  .skills-handwritten { font-size: 1.3rem; text-align: center; }
+  .skills-learning-grid { grid-template-columns: 1fr; gap: 14px; }
+  .skills-learning-card { padding: 20px; gap: 14px; }
+  .learning-card-icon { width: 56px; height: 56px; border-radius: 14px; }
+  .learning-icon { width: 32px; height: 32px; }
+  .learning-name { font-size: 1.05rem; }
+  .learning-badge { padding: 5px 12px; font-size: 0.62rem; bottom: 20px; right: 20px; }
+  .skills-growth-card {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .skills-growth-visual {
+    order: -1;
+    max-width: 200px;
+    margin: 0 auto;
+  }
+  .growth-icon { width: 64px; height: 64px; }
+  .growth-chart { aspect-ratio: 1; }
+  .skills-growth-content { max-width: 100%; }
+  .skills-growth-heading { font-size: clamp(1.8rem, 5vw, 2.4rem); }
+  .skills-growth-desc { max-width: 100%; }
+  .skills-growth-btn { width: 100%; justify-content: center; }
+  .skills-growth-handwritten {
+    text-align: center;
+    font-size: 1.5rem;
+    white-space: normal;
+  }
 }
 
 @media (max-width: 575.98px) {
@@ -252,6 +295,27 @@
   .edu-university-header { flex-wrap: wrap; }
   .edu-timeline-header { flex-direction: column; align-items: flex-start; gap: 6px; }
   .edu-year-heading { flex-direction: column; align-items: flex-start; gap: 10px; }
+  /* Mobile Skills refinements at 575px */
+  .skills-hero { padding: 0 0 28px; }
+  .skills-hero-heading { font-size: clamp(2rem, 8vw, 2.8rem); }
+  .skills-hero-desc { font-size: 0.9rem; }
+  .skills-hero-visual { height: 240px; }
+  .skills-laptop-illustration { max-width: 280px; }
+  .float-icon { width: 40px; height: 40px; }
+  .skills-tech-grid { gap: 12px; }
+  .skills-skill-card { padding: 18px; }
+  .skill-icon-wrapper { width: 44px; height: 44px; }
+  .skill-icon { width: 26px; height: 26px; }
+  .skills-tool-card { padding: 10px 14px; }
+  .tool-icon { width: 22px; height: 22px; }
+  .tool-name { font-size: 0.8rem; }
+  .skills-learning-card { padding: 18px; }
+  .learning-card-icon { width: 52px; height: 52px; }
+  .learning-icon { width: 30px; height: 30px; }
+  .skills-growth-card { padding: 32px 20px; }
+  .growth-icon { width: 56px; height: 56px; }
+  .skills-growth-heading { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+  .skills-growth-btn { padding: 14px 28px; font-size: 0.85rem; }
   .edu-current-badge { white-space: normal; }
   .edu-semester summary { padding: 16px; }
   .edu-semester-current-label { display: none; }
