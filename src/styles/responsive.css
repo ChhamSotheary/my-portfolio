@@ -45,6 +45,19 @@
   .skills-tool-badge { padding: 10px 18px; gap: 8px; }
   .lessons-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .certificates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Tablet widths: the full nav row (brand + links + CTA + theme toggle)
+     overflows 768–991px, so collapse it behind the hamburger like mobile. */
+  .navbar-custom { gap: 12px; padding: 0 16px; }
+  .menu-toggle { display: block; }
+  .nav-menu { position: absolute; top: 65px; left: 16px; right: 16px; display: none; align-items: stretch; flex-direction: column; gap: 0; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: rgba(5, 10, 25, .98); z-index: 60; }
+  .nav-menu.is-open { display: flex; }
+  .nav-menu a { padding: 11px 12px; }
+  .nav-menu a:first-child::after { display: none; }
+  /* The later certificates refinement re-declares a 2-column layout with
+     a 300px minimum track, overriding the 1fr collapse — re-assert it. */
+  .certificates-section .certificates-layout { grid-template-columns: minmax(0, 1fr); }
+  /* Keep the decorative code symbols inside the visual on tablet widths. */
+  .skills-hero-visual { overflow: hidden; }
 }
 
 @media (max-width: 767.98px) {
@@ -88,6 +101,14 @@
   .highlights-grid { grid-template-columns: 1fr; gap: 12px; }
   .about-layout .section-heading { max-width: 560px; }
   .skills-page { padding-top: 32px; padding-bottom: 34px; }  .focus-grid { grid-template-columns: 1fr; }
+  /* Stack the skills hero below 768px; the fixed 320px visual column
+     otherwise pushes past the right edge around 600px. */
+  .skills-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 0 0 32px; }
+  .skills-hero-content { max-width: 100%; }
+  .skills-hero-visual { order: -1; height: 180px; max-width: 100%; overflow: hidden; }
+  .code-symbol { font-size: 3rem; }
+  .code-open { left: 2%; }
+  .code-close { right: 2%; }
   .drives-grid { grid-template-columns: 1fr; }
   .edu-summary-card { padding: 24px; }
   .edu-about-card { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
@@ -186,6 +207,15 @@
   .academic-semester summary { gap: 12px; padding: 12px; }
   .semester-current-label { font-size: .58rem; }
   .certificates-grid { grid-template-columns: 1fr; }
+  .certificates-section .certificates-list { grid-template-columns: minmax(0, 1fr); }
+  .certificates-section .certificate-card { min-width: 0; }
+  /* 320px devices: drop the body's 320px floor and let long contact
+     strings (e.g. email) shrink/wrap instead of blowing out the grid. */
+  body { min-width: 0; }
+  .contact-layout > * { min-width: 0; max-width: 100%; }
+  .contact-item { min-width: 0; max-width: 100%; }
+  .contact-copy-btn { transform: none; }
+  .contact-text { min-width: 0; overflow-wrap: anywhere; }
   .project-image { height: 175px; }
   .certificates-section .certificate-card { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; padding: 16px; }
   .certificates-section .certificate-mark { width: 48px; height: 48px; }
